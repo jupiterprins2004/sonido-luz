@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Del sonido a la luz</title>
+<meta name="description" content="Escucha, observa y explica las vibraciones. Herramienta para acompañar un experimento con lata, globo, espejo y láser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><p class="eyebrow">OSCILACIONES Y ONDAS · MARILYN MELISSA</p><h1>Del sonido a la luz</h1><p>Un experimento físico y una ventana al sonido.</p></div><button id="fullscreen" class="quiet">Pantalla completa</button></header>
+<main>
+<div class="notice"><strong>Antes de empezar:</strong> fija el láser en un soporte separado de la lata. Si ambos se mueven al golpear, el dibujo mezcla movimientos de todo el montaje. Dirige el haz y su reflejo hacia la pared, lejos de los ojos.</div>
+<div class="layout">
+<section class="instrument" aria-label="Visualización del micrófono">
+<div class="instrument-head"><div><p class="eyebrow">MICRÓFONO EN VIVO</p><h2>Haz visible el sonido</h2></div><span id="liveStatus" class="status">Micrófono apagado</span></div>
+<div class="toolbar"><button id="mic" class="primary">Activar micrófono</button><button id="freeze" disabled>Congelar gráfica</button><label class="sensitivity">Sensibilidad visual <input id="gain" type="range" min="1" max="20" value="5" aria-label="Sensibilidad visual"><output id="gainValue">5×</output></label></div>
+<p id="message" role="status">Permite el micrófono. Habla o da un toque suave a la lata, cerca del computador.</p>
+<div class="tabs" role="tablist" aria-label="Tipo de gráfica"><button role="tab" id="tab-wave" data-view="wave" aria-selected="true" aria-controls="display">Onda</button><button role="tab" id="tab-spectrum" data-view="spectrum" aria-selected="false" aria-controls="display" tabindex="-1">Frecuencias</button><button role="tab" id="tab-stage" data-view="stage" aria-selected="false" aria-controls="display" tabindex="-1">Visual musical</button></div>
+<div id="display" role="tabpanel" aria-labelledby="tab-wave"><canvas id="plot" aria-label="Gráfica del sonido captado por el micrófono"></canvas></div>
+<div class="readings"><div><span>Amplitud RMS · u. a.</span><strong id="amplitude">—</strong></div><div><span>Pico del espectro · aprox.</span><strong id="peak">—</strong></div><div><span>Resolución de frecuencia</span><strong id="resolution">—</strong></div></div>
+<p id="viewHelp" class="caption">Onda: señal del micrófono durante 40 ms. El eje vertical es amplitud relativa; no mide el desplazamiento del espejo.</p>
+<p class="privacy">El audio se procesa en este dispositivo. No se graba ni se envía. El micrófono mide sonido, no el movimiento del láser.</p>
+</section>
+<aside class="card tones">
+<p class="eyebrow">PRUEBA OPCIONAL</p><h2>Generador de tonos</h2><p>Reproduce un sonido continuo para explorar la respuesta del montaje. El altavoz del celular puede no mover suficientemente el globo.</p>
+<label class="frequency-label" for="frequency">Frecuencia <output id="frequencyValue">150 Hz</output></label><input id="frequency" type="range" min="50" max="400" step="1" value="150">
+<div class="presets"><button data-hz="100">100 Hz</button><button data-hz="150">150 Hz</button><button data-hz="200">200 Hz</button><button data-hz="300">300 Hz</button></div>
+<label class="frequency-label" for="volume">Volumen del generador <output id="volumeValue">10 %</output></label><input id="volume" type="range" min="0" max="35" value="10">
+<button id="tone" class="primary wide">Reproducir tono</button>
+<p id="toneStatus" role="status">Apagado. Empieza con volumen bajo.</p>
+<details><summary>Combinar dos tonos</summary><p>Dos frecuencias próximas producen variaciones periódicas de amplitud: batidos.</p><label class="check"><input type="checkbox" id="second"> Añadir segundo tono</label><label class="frequency-label" for="frequency2">Segundo tono <output id="frequency2Value">202 Hz</output></label><input id="frequency2" type="range" min="50" max="400" value="202"><button id="beats">Probar 200 + 202 Hz</button><p class="caption">La mezcla no garantiza una figura concreta en el espejo.</p></details>
+<p class="small-note">Sin parlante externo, usa primero las pruebas con golpes y el micrófono. No hace falta que el tono mueva el globo para ver su espectro.</p>
+</aside></div>
+<section class="steps" aria-label="Pruebas para la exposición">
+<article class="card"><span class="tag">GOLPE</span><h2>¿Cómo se apaga?</h2><p>Con el láser y la lata bien sujetos por separado, da un toque suave a la lata y retira la mano. Observa el reflejo y escucha cómo disminuye la vibración.</p><p class="concept">Impulso y vibración amortiguada.</p><p class="caption">Si el dibujo desaparece al separar el láser, antes contribuía mucho el movimiento de su soporte.</p></article>
+<article class="card"><span class="tag">VOZ Y TONO</span><h2>¿Qué frecuencias hay?</h2><p>Abre <b>Frecuencias</b>. Compara una vocal sostenida con un tono del generador. La voz puede mostrar varios picos; un tono sinusoidal suele concentrarse cerca de una frecuencia.</p><p class="concept">Frecuencia y componentes del sonido.</p><p class="caption">El pico mayor no siempre coincide con la frecuencia fundamental de la voz.</p></article>
+<article class="card"><span class="tag">APLICACIÓN</span><h2>Una visual de concierto</h2><p>Abre <b>Visual musical</b>. Habla o reproduce música desde el celular: el tamaño del dibujo responde al nivel del micrófono y su color al espectro.</p><p class="concept">Control de imágenes mediante audio.</p><p class="caption">Es un efecto digital. No calcula ni reproduce la figura que proyecta el espejo.</p></article>
+</section>
+<details class="explain card"><summary>Qué puedo decir en la exposición</summary><p>“Este montaje permite observar pequeñas vibraciones mediante la reflexión de un láser. El sonido puede hacer vibrar el globo y cambiar la inclinación del espejo. Un golpe también transmite vibración directamente por la lata. Al cesar la excitación, la vibración pierde energía y disminuye. Mantengo el láser en un soporte independiente para reducir el movimiento del emisor. Con el micrófono observo la señal sonora y sus frecuencias. Por último, muestro una aplicación: controlar una imagen con el sonido, como hacen algunos programas de visuales para conciertos.”</p><p>Cuando el espejo gira un ángulo pequeño, el rayo reflejado gira aproximadamente el doble. Una pared más distante hace más visible esa desviación. Un dibujo grande por sí solo no demuestra resonancia.</p></details>
+</main>
+<footer>Proyecto de Marilyn Melissa Micanquer Laguna · Docente: Nelson Latorre<br>Referencias: <a href="https://github.com/cardiffphysics/sound-laser-demo" target="_blank" rel="noreferrer">demostración de Cardiff Physics</a> · <a href="https://resolume.com/support/es/7/parameter-animation" target="_blank" rel="noreferrer">audio y visuales en Resolume</a> · <a href="https://phyphox.org/wiki/index.php/Experiment:_Audio_Spectrum" target="_blank" rel="noreferrer">espectro de audio en phyphox</a></footer>
+<script src="app.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6710cb72f7102a7',t:'MTc5Njc4ODI2OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6710cb72f7102a7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
